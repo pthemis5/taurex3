@@ -314,9 +314,11 @@ class OpacityCache(Singleton):
         cf = ClassFactory()
 
         opacity_klass_list = sorted(cf.opacityKlasses, key=lambda x: x.priority())
-
+        print(opacity_klass_list)
         for c in opacity_klass_list:
+            print("New Molecule!!")
             for mol, args in c.discover():
+                print(f'MOL: {mol}, {args}')
                 self.log.debug("Klass: %s %s", mol, args)
                 op = None
                 if mol in molecule_filter and mol not in self.opacity_dict:
