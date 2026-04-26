@@ -186,6 +186,24 @@ class FluxBinner(Binner):
                 bin_error[idx] = sum_noise
 
         return self._wngrid, bin_spectrum, bin_error, self._wngrid_width
+    
+
+    @staticmethod
+    def wlwidth_wn(wn_grid, wn_width, convertion_units = 10000):
+        """
+        TODO: Will this slower implementation than slower retrievals??
+        TODO: Verify that this does not affect other binning calculations.
+        """
+
+        wn_lower_limit = wn_grid - wn_width/2
+        wn_upper_limit = wn_grid + wn_width/2
+
+        wl_lower_limit= convertion_units / wn_upper_limit
+        wl_upper_limit = convertion_units / wn_lower_limit
+        wl_width = wl_upper_limit - wl_lower_limit
+
+        return wl_width
+
 
     def generate_spectrum_output(
         self,
@@ -196,5 +214,6 @@ class FluxBinner(Binner):
         output["binned_wngrid"] = self._wngrid
         output["binned_wlgrid"] = 10000 / self._wngrid
         output["binned_wnwidth"] = self._wngrid_width
-        output["binned_wlwidth"] = 1.0 / self._wngrid_width
+        # output["binned_wlwidth"] = 1.0 / self._wngrid_width
+        output["binned_wlwidth"] = self.wlwidth_wn(self._wngrid, self._wngrid_width)
         return output
