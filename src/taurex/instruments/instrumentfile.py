@@ -7,7 +7,7 @@ import numpy as np
 from taurex.binning import BinDownType, FluxBinner
 from taurex.model import ForwardModel
 from taurex.types import ModelOutputType, PathLike
-from taurex.util import wnwidth_to_wlwidth
+from taurex.util import wngrid_to_wlgrid, wnwidth_to_wlwidth
 
 from .instrument import Instrument
 
@@ -41,8 +41,6 @@ class InstrumentFile(Instrument):
 
         self._wlgrid = self._wlgrid[sortedwl]
 
-        self._wngrid = 10000 / self._wlgrid
-
         self._noise = self._spectrum[sortedwl, 1]
 
         try:
@@ -50,9 +48,11 @@ class InstrumentFile(Instrument):
         except IndexError:
             from taurex.util import compute_bin_edges
 
-            self._wlwidths - compute_bin_edges(self._wlgrid)[-1]
+            self._wlwidths = compute_bin_edges(self._wlgrid)[-1]
 
         self.create_wn_widths()
+
+        self._wngrid = wngrid_to_wlgrid(self._wlgrid, self._wlwidths)
 
         self._binner = FluxBinner(self._wngrid, wngrid_width=self._wnwidths)
 

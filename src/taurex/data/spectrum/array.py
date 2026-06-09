@@ -4,7 +4,7 @@ import typing as t
 import numpy as np
 import numpy.typing as npt
 
-from taurex.util import wnwidth_to_wlwidth
+from taurex.util import wngrid_to_wlgrid, wnwidth_to_wlwidth
 
 from .spectrum import BaseSpectrum
 
@@ -96,7 +96,7 @@ class ArraySpectrum(BaseSpectrum):
     @property
     def wavenumberGrid(self) -> npt.NDArray[np.float64]:  # noqa: N802
         """Wavenumber grid in cm-1"""
-        return 10000 / self.wavelengthGrid
+        return wngrid_to_wlgrid(self.wavelengthGrid, self._bin_widths)
 
     @property
     def binEdges(self) -> npt.NDArray[np.float64]:  # noqa: N802

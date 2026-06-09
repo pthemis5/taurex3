@@ -5,6 +5,7 @@ import numpy.typing as npt
 
 from taurex import OutputSize
 from taurex.types import ModelOutputType
+from taurex.util import compute_bin_edges, wngrid_to_wlgrid
 
 from .binner import BinDownType, Binner
 
@@ -63,9 +64,9 @@ class LightcurveBinner(Binner):
         native_grid, native, binned, extra = extra
 
         output["native_wngrid"] = native_grid
-        output["native_wlgrid"] = 10_000 / native_grid
+        output["native_wlgrid"] = wngrid_to_wlgrid(native_grid, compute_bin_edges(native_grid)[-1])
         output["binned_wngrid"] = wngrid
-        output["binned_wlgrid"] = 10_000 / wngrid
+        output["binned_wlgrid"] = wngrid_to_wlgrid(wngrid, compute_bin_edges(wngrid)[-1])
         output["lightcurve"] = lightcurve
         output["native_spectrum"] = native
         output["binned_spectrum"] = binned

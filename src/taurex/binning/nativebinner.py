@@ -6,6 +6,7 @@ import numpy.typing as npt
 from taurex import OutputSize
 from taurex.binning import BinDownType, BinnedSpectrumType, Binner
 from taurex.types import ModelOutputType
+from taurex.util import compute_bin_edges, wngrid_to_wlgrid
 
 
 class NativeBinner(Binner):
@@ -101,7 +102,7 @@ class NativeBinner(Binner):
         wngrid, flux, tau, extra = model_output
 
         output["native_wngrid"] = wngrid
-        output["native_wlgrid"] = 10000 / wngrid
+        output["native_wlgrid"] = wngrid_to_wlgrid(wngrid, compute_bin_edges(wngrid)[-1])
         output["native_spectrum"] = flux
 
         if output_size > OutputSize.light:

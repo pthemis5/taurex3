@@ -182,7 +182,7 @@ def taurex_hdf5_to_observation(filename):
     import h5py
 
     from taurex.data.spectrum import ArraySpectrum
-    from taurex.util import wnwidth_to_wlwidth
+    from taurex.util import wngrid_to_wlgrid, wnwidth_to_wlwidth
 
     with h5py.File(filename, "r") as f:
         try:
@@ -196,7 +196,7 @@ def taurex_hdf5_to_observation(filename):
         inst_noise = instrument_section["instrument_noise"][...]
         inst_width = instrument_section["instrument_wnwidth"][...]
 
-        inst_wlgrid = 10000 / inst_wngrid
+        inst_wlgrid = wngrid_to_wlgrid(inst_wngrid, inst_width)
 
         inst_wlwidth = wnwidth_to_wlwidth(inst_wngrid, inst_width)
         observation = ArraySpectrum(

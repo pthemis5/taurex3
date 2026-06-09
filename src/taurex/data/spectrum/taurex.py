@@ -4,7 +4,7 @@ import numpy as np
 import numpy.typing as npt
 
 from taurex.types import PathLike
-from taurex.util import wnwidth_to_wlwidth
+from taurex.util import wngrid_to_wlgrid, wnwidth_to_wlwidth
 
 from .array import ArraySpectrum
 
@@ -74,7 +74,7 @@ class TaurexSpectrum(ArraySpectrum):
             noise = f["Output"]["Spectra"]["instrument_noise"][:]
             wnwidth = f["Output"]["Spectra"]["instrument_wnwidth"][:]
 
-        wlgrid = 10000 / wngrid
+        wlgrid = wngrid_to_wlgrid(wngrid, wnwidth)
 
         wlwidth = wnwidth_to_wlwidth(wngrid, wnwidth)
 

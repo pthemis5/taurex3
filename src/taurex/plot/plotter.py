@@ -712,11 +712,11 @@ class Plotter(object):
         binned_error = None
         if resolution is not None:
             from taurex.binning import FluxBinner
-            from taurex.util.util import create_grid_res,wnwidth_to_wlwidth
+            from taurex.util.util import create_grid_res, wngrid_to_wlgrid, wnwidth_to_wlwidth
             _grid = create_grid_res(resolution,wlgrid.min()*0.9,wlgrid.max()*1.1)
             bin_wlgrid = _grid[:,0]
 
-            bin_wngrid = 10000/_grid[:,0]
+            bin_wngrid = wngrid_to_wlgrid(_grid[:,0], _grid[:,1])
 
             bin_sort = bin_wngrid.argsort()
 

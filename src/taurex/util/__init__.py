@@ -11,7 +11,7 @@ from .util import (bindown, calculate_weight, class_for_name,
                    recursively_save_dict_contents_to_output,
                    sanitize_molecule_string, split_molecule_elements,
                    store_thing, tokenize_molecule, weighted_avg_and_std,
-                   wnwidth_to_wlwidth)
+                   wngrid_to_wlgrid, wnwidth_to_wlwidth)
 
 __all__ = [
     "mass",
@@ -37,6 +37,7 @@ __all__ = [
     "random_int_iter",
     "compute_bin_edges",
     "clip_native_to_wngrid",
+    "wngrid_to_wlgrid",
     "wnwidth_to_wlwidth",
     "class_from_keyword",
     "class_for_name",

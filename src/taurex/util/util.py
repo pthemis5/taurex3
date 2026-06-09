@@ -727,6 +727,39 @@ def clip_native_to_wngrid(
     return native_grid[native_filter]
 
 
+
+def wngrid_to_wlgrid(wngrid: npt.NDArray, wnwidth: npt.NDArray) -> npt.NDArray:
+    """Converts a wavenumber grid to a wavelength grid and vice versa.
+    
+    
+    
+    Given a spectral grid and its associated spectral bin widths, this
+    function will convert the wavenumber grid and widths to wavelength grid and
+    vice versa.
+
+    The formula used is:
+
+    .. math::
+    K = (K1 + K2)/2 = (10000/2) * (1/(λ - Δλ/2) + 1/(λ + Δλ/2))
+
+
+
+    Parameters
+    ----------
+    wngrid : :obj:`array`
+        Wavenumber grid in :math:`cm^{-1}`
+
+    wnwidth : :obj:`array`
+        Wavenumber width in :math:`cm^{-1}`
+
+    Returns
+    -------
+    :obj:`array`
+        Wavelength width in :math:`\\mu m`"""
+    
+    return 5000.0 * (1.0 / (wngrid - wnwidth / 2) + 1.0 / (wngrid + wnwidth / 2))
+
+
 def wnwidth_to_wlwidth(wngrid: npt.NDArray, wnwidth: npt.NDArray) -> npt.NDArray:
     """Converts a wavenumber width to wavelength width and vice versa.
 
@@ -737,7 +770,7 @@ def wnwidth_to_wlwidth(wngrid: npt.NDArray, wnwidth: npt.NDArray) -> npt.NDArray
     The formula used is:
 
     .. math::
-        \\Delta \\lambda = \\frac{10000 \\Delta \\nu}{\\nu^2}
+    ΔK = K2 - K1 = 10000 * (1/(λ + Δλ/2) - 1/(λ - Δλ/2))
 
 
 
@@ -755,7 +788,8 @@ def wnwidth_to_wlwidth(wngrid: npt.NDArray, wnwidth: npt.NDArray) -> npt.NDArray
         Wavelength width in :math:`\\mu m`
 
     """
-    return 10000 * wnwidth / (wngrid**2)
+    return 10000.0 * (1.0 / (wngrid - wnwidth / 2) - 1.0 / (wngrid + wnwidth / 2))
+
 
 
 def class_from_keyword(keyword, class_filter=None):

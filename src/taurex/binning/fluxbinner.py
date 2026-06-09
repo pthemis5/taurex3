@@ -6,7 +6,7 @@ import numpy as np
 import numpy.typing as npt
 
 from taurex import OutputSize
-from taurex.util import compute_bin_edges
+from taurex.util import compute_bin_edges, wngrid_to_wlgrid, wnwidth_to_wlwidth
 
 from ..types import ModelOutputType
 from .binner import BinDownType, BinnedSpectrumType, Binner
@@ -194,7 +194,7 @@ class FluxBinner(Binner):
     ) -> BinnedSpectrumType:
         output = super().generate_spectrum_output(model_output, output_size=output_size)
         output["binned_wngrid"] = self._wngrid
-        output["binned_wlgrid"] = 10000 / self._wngrid
+        output["binned_wlgrid"] = wngrid_to_wlgrid(self._wngrid, self._wngrid_width)
         output["binned_wnwidth"] = self._wngrid_width
-        output["binned_wlwidth"] = 1.0 / self._wngrid_width
+        output["binned_wlwidth"] = wnwidth_to_wlwidth(self._wngrid, self._wngrid_width)
         return output

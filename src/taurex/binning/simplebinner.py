@@ -1,5 +1,5 @@
 from taurex import OutputSize
-from taurex.util import bindown, compute_bin_edges, wnwidth_to_wlwidth
+from taurex.util import bindown, compute_bin_edges, wngrid_to_wlgrid, wnwidth_to_wlwidth
 
 from .binner import Binner
 
@@ -83,7 +83,7 @@ class SimpleBinner(Binner):
     def generate_spectrum_output(self, model_output, output_size=OutputSize.heavy):
         output = super().generate_spectrum_output(model_output, output_size=output_size)
         output["binned_wngrid"] = self._wngrid
-        output["binned_wlgrid"] = 10000 / self._wngrid
+        output["binned_wlgrid"] = wngrid_to_wlgrid(self._wngrid, self._wn_width)
         output["binned_wnwidth"] = self._wn_width
         output["binned_wlwidth"] = wnwidth_to_wlwidth(self._wngrid, self._wn_width)
         return output

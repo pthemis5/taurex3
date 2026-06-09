@@ -598,11 +598,11 @@ def main():  # noqa: C901
     # Observation on self
     if observation == "self":
         from taurex.data.spectrum import ArraySpectrum
-        from taurex.util import wnwidth_to_wlwidth
+        from taurex.util import wngrid_to_wlgrid, wnwidth_to_wlwidth
 
         inst_wngrid, inst_spectrum, inst_noise, inst_width = inst_result
 
-        inst_wlgrid = 10000 / inst_wngrid
+        inst_wlgrid = wngrid_to_wlgrid(inst_wngrid, inst_width)
 
         inst_wlwidth = wnwidth_to_wlwidth(inst_wngrid, inst_width)
         observation = ArraySpectrum(
@@ -647,10 +647,10 @@ def main():  # noqa: C901
 
     if args.save_spectrum is not None:
         # with open(args.save_spectrum, 'w') as f:
-        from taurex.util import compute_bin_edges, wnwidth_to_wlwidth
+        from taurex.util import compute_bin_edges, wngrid_to_wlgrid, wnwidth_to_wlwidth
 
-        save_wnwidth = compute_bin_edges(wngrid)[1]
-        save_wl = 10000 / wngrid
+        save_wnwidth = compute_bin_edges(wngrid)[-1]
+        save_wl = wngrid_to_wlgrid(wngrid, save_wnwidth)
         save_wlwidth = wnwidth_to_wlwidth(wngrid, save_wnwidth)
         save_model = binning.bin_model(result)[1]
         save_error = np.zeros_like(save_wl)
@@ -658,7 +658,7 @@ def main():  # noqa: C901
             inst_wngrid, inst_spectrum, inst_noise, inst_width = inst_result
 
             save_model = inst_spectrum
-            save_wl = 10000 / inst_wngrid
+            save_wl = wngrid_to_wlgrid(inst_wngrid, inst_width)
 
             save_wlwidth = wnwidth_to_wlwidth(inst_wngrid, inst_width)
 
@@ -683,7 +683,8 @@ def main():  # noqa: C901
             if inst_result is not None:
                 spectrum["instrument_wngrid"] = inst_result[0]
                 spectrum["instrument_wnwidth"] = inst_result[-1]
-                spectrum["instrument_wlgrid"] = 10000 / inst_result[0]
+                from taurex.util import wngrid_to_wlgrid
+                spectrum["instrument_wlgrid"] = wngrid_to_wlgrid(inst_result[0], inst_result[-1])
                 spectrum["instrument_spectrum"] = inst_result[1]
                 spectrum["instrument_noise"] = inst_result[2]
 
@@ -722,7 +723,8 @@ def main():  # noqa: C901
     root_logger.info("TauREx PROGRAM END AT %s s", datetime.datetime.now())
 
     if args.plot:
-        wlgrid = 10000 / wngrid
+        from taurex.util import compute_bin_edges, wngrid_to_wlgrid
+        wlgrid = wngrid_to_wlgrid(wngrid, compute_bin_edges(wngrid)[-1])
         if get_rank() == 0:
             import matplotlib.pyplot as plt
 
@@ -756,11 +758,11 @@ def main():  # noqa: C901
                 ax.plot(result[1], label="forward model")
             else:
                 if inst_result is not None:
-                    from taurex.util import wnwidth_to_wlwidth
+                    from taurex.util import wngrid_to_wlgrid, wnwidth_to_wlwidth
 
                     inst_wngrid, inst_spectrum, inst_noise, inst_width = inst_result
 
-                    inst_wlgrid = 10000 / inst_wngrid
+                    inst_wlgrid = wngrid_to_wlgrid(inst_wngrid, inst_width)
 
                     inst_wlwidth = wnwidth_to_wlwidth(inst_wngrid, inst_width)
 

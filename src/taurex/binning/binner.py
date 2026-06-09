@@ -8,7 +8,7 @@ import numpy.typing as npt
 from taurex import OutputSize
 from taurex.log import Loggable
 from taurex.types import ModelOutputType
-from taurex.util import compute_bin_edges
+from taurex.util import compute_bin_edges, wngrid_to_wlgrid, wnwidth_to_wlwidth
 
 BinDownType = t.Tuple[
     npt.NDArray[np.float64],
@@ -172,12 +172,14 @@ class Binner(Loggable):
 
         wngrid, flux, tau, extra = model_output
 
+        wnwidths = compute_bin_edges(wngrid)[-1]
+
         output["native_wngrid"] = wngrid
-        output["native_wlgrid"] = 10000 / wngrid
+        output["native_wlgrid"] = wngrid_to_wlgrid(wngrid, wnwidths)
         output["native_spectrum"] = flux
         output["binned_spectrum"] = self.bindown(wngrid, flux)[1]
-        output["native_wnwidth"] = compute_bin_edges(wngrid)[-1]
-        output["native_wlwidth"] = compute_bin_edges(10000 / wngrid)[-1]
+        output["native_wnwidth"] = wnwidths
+        output["native_wlwidth"] = wnwidth_to_wlwidth(wngrid, wnwidths)
         if output_size > OutputSize.lighter:
             output["binned_tau"] = self.bindown(wngrid, tau)[1]
             if output_size > OutputSize.light:
